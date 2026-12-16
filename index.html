@@ -11,9 +11,9 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --bg:#F2F6F3;--surface:#fff;--border:#B7CEC4;--border-lt:#D8E6DF;
-  --text:#112A21;--t2:#36634F;--t3:#6B9080;
-  --accent:#1F5C46;--accent-lt:#E0EFE8;--accent-dk:#12392B;
+  --bg:#EEF4FA;--surface:#fff;--border:#BCD0E3;--border-lt:#DCE7F1;
+  --text:#0F2133;--t2:#3F5D7A;--t3:#7090AB;
+  --accent:#2A6FA8;--accent-lt:#E1EDF8;--accent-dk:#17466F;
   --green:#2F7D52;--green-lt:#DCEFE3;
   --amber:#B9700F;--amber-lt:#FAEBCF;
   --red:#9A2B2B;--red-lt:#FAE3E3;
@@ -37,10 +37,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .pin-key:active{transform:scale(.94);}
 .login-err{font-size:13px;color:var(--red);min-height:18px;margin-top:4px;}
 .app-nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 .75rem;display:flex;align-items:center;position:sticky;top:0;z-index:100;height:50px;overflow:hidden;}
-.nav-brand{font-family:'DM Serif Display',serif;font-size:15px;margin-right:.75rem;white-space:nowrap;color:var(--accent);flex-shrink:0;}
-.nav-tabs{display:flex;flex:1;overflow-x:auto;scrollbar-width:none;height:50px;min-width:0;}
+.nav-brand{font-family:'DM Serif Display',serif;font-size:18px;margin-right:.75rem;white-space:nowrap;color:var(--accent);flex-shrink:0;}
+.nav-tabs{display:flex;flex:1;justify-content:safe center;padding:0 1.5rem;overflow-x:auto;scrollbar-width:none;height:50px;min-width:0;}
 .nav-tabs::-webkit-scrollbar{display:none;}
-.nav-tab{padding:0 10px;height:50px;font-size:12px;font-weight:500;color:var(--t2);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s;}
+.nav-tab{padding:0 13px;height:50px;font-size:14px;font-weight:500;color:var(--t2);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s;}
 .nav-tab:hover{color:var(--text);}
 .nav-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:6px;padding-left:.5rem;flex-shrink:0;}
@@ -54,7 +54,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:1.25rem 1.5rem;margin-bottom:1.25rem;}
 .fl{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--t2);display:block;margin-bottom:5px;}
 select,input[type=text],input[type=number],input[type=password],textarea{width:100%;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:8px 10px;outline:none;transition:border-color .15s;}
-select:focus,input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,92,70,.15);}
+select:focus,input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(42,111,168,.15);}
 textarea{resize:none;}
 input[type=number]{width:80px;text-align:right;}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:1.25rem;}
@@ -167,7 +167,7 @@ input[type=number]{width:80px;text-align:right;}
 .lv-opt input{width:auto;accent-color:var(--accent);margin:0;}
 .lv-opt:has(input:checked){border-color:var(--accent);background:var(--accent-lt);font-weight:600;}
 .lv-in{width:100%;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:8px 10px;}
-.lv-in:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(31,92,70,.15);}
+.lv-in:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(42,111,168,.15);}
 .lv-msg{font-size:12px;padding:7px 10px;border-radius:var(--r);margin-top:8px;}
 .lv-msg.info{background:var(--accent-lt);color:var(--accent-dk);}
 .lv-msg.warn{background:var(--amber-lt);color:var(--amber);}
@@ -556,6 +556,7 @@ input[type=number]{width:80px;text-align:right;}
           <div><label class="fl" for="leave-to">To</label><input type="date" id="leave-to" class="lv-in" oninput="updateLeaveNote()"/></div>
         </div>
         <div id="leave-note"></div>
+        <div class="lv-msg warn" style="margin-top:8px"><strong>Reminder:</strong> please also add your leave dates to the staff shared calendar.</div>
         <div style="margin-top:1rem;">
           <label class="fl" for="leave-reason">Reason for absence</label>
           <textarea id="leave-reason" rows="4" placeholder="Optional for most requests. Required if you choose Other."></textarea>
@@ -719,7 +720,7 @@ input[type=number]{width:80px;text-align:right;}
 <div id="success-modal" class="sig-overlay" onclick="closeSuccessModal()">
   <div style="background:var(--surface);border-radius:var(--rl);padding:2.5rem 2rem;width:100%;max-width:400px;text-align:center;" onclick="event.stopPropagation()">
     <div style="width:60px;height:60px;border-radius:50%;background:var(--green-lt);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2A5F2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="20 6 9 17 4 12"></polyline>
       </svg>
     </div>
@@ -1102,10 +1103,10 @@ async function updatePeriodInfo(){
     var r=await sb.from('submissions').select('id,status').eq('user_id',currentUser.id).eq('period',p.l).limit(1);
     if(r.data&&r.data.length){
       var sub=r.data[0];
-      var statusColors={pending:'#7A4A08',approved:'#2A5F2A',rejected:'#8B2020'};
+      var statusColors={pending:'#7A4A08',approved:'#1F4E79',rejected:'#8B2020'};
       var statusLabels={pending:'Pending approval',approved:'Approved',rejected:'Rejected — check My History to edit'};
       bar.style.display='flex';
-      bar.style.background=sub.status==='approved'?'#EFF5EF':sub.status==='rejected'?'#fdf0f0':'#fdf8ef';
+      bar.style.background=sub.status==='approved'?'#EEF4FA':sub.status==='rejected'?'#fdf0f0':'#fdf8ef';
       bar.style.borderColor=statusColors[sub.status]||'var(--amber)';
       document.getElementById('warn-text').style.color=statusColors[sub.status]||'var(--amber)';
       var warnEl=document.getElementById('warn-text');
@@ -1629,14 +1630,14 @@ function buildTSPrintGrid(entries, period){
   var html='<table style="width:100%;border-collapse:collapse;font-size:10px;">';
   // Header
   html+='<thead><tr>';
-  html+='<th style="text-align:left;padding:4px 6px;border:1px solid #ccc;background:#EFF5EF;min-width:100px;">Class</th>';
+  html+='<th style="text-align:left;padding:4px 6px;border:1px solid #ccc;background:#EEF4FA;min-width:100px;">Class</th>';
   days.forEach(function(d){
     var isWe=d.getDay()===0||d.getDay()===6;
-    html+='<th style="padding:3px 1px;border:1px solid #ccc;background:'+(isWe?'#f0f0ee':'#EFF5EF')+';width:28px;text-align:center;">'+
+    html+='<th style="padding:3px 1px;border:1px solid #ccc;background:'+(isWe?'#f0f0ee':'#EEF4FA')+';width:28px;text-align:center;">'+
       '<div>'+dayNames[d.getDay()]+'</div><div style="font-weight:400;">'+d.getDate()+'</div></th>';
   });
-  html+='<th style="padding:4px 3px;border:1px solid #ccc;background:#EFF5EF;width:32px;border-left:2px solid #B8D4B8;">QB</th>';
-  html+='<th style="padding:4px 5px;border:1px solid #ccc;background:#d8ecd8;width:36px;text-align:right;">Total</th>';
+  html+='<th style="padding:4px 3px;border:1px solid #ccc;background:#EEF4FA;width:32px;border-left:2px solid #BCD0E3;">QB</th>';
+  html+='<th style="padding:4px 5px;border:1px solid #ccc;background:#D6E6F5;width:36px;text-align:right;">Total</th>';
   html+='</tr></thead><tbody>';
   // Group by category
   var cats = {};
@@ -1646,7 +1647,7 @@ function buildTSPrintGrid(entries, period){
     cats[cat].push(e);
   });
   Object.keys(cats).forEach(function(cat){
-    html+='<tr><td colspan="'+(days.length+3)+'" style="background:#f0f4f0;padding:3px 6px;font-size:9px;font-weight:700;text-transform:uppercase;color:#3D6B3D;border:1px solid #ccc;">'+cat+'</td></tr>';
+    html+='<tr><td colspan="'+(days.length+3)+'" style="background:#EEF4FA;padding:3px 6px;font-size:9px;font-weight:700;text-transform:uppercase;color:#3F6A94;border:1px solid #ccc;">'+cat+'</td></tr>';
     cats[cat].forEach(function(e){
       html+='<tr>';
       html+='<td style="padding:3px 6px;border:1px solid #ddd;">'+e.name+'</td>';
@@ -1657,14 +1658,14 @@ function buildTSPrintGrid(entries, period){
         var isWe=d.getDay()===0||d.getDay()===6;
         html+='<td style="padding:3px 1px;border:1px solid #ddd;text-align:center;background:'+(isWe?'#f8f8f6':'')+';'+(h>0?'font-weight:600;':'color:#ccc;')+'">'+(h>0?h:'')+'</td>';
       });
-      html+='<td style="padding:3px 2px;border:1px solid #ddd;text-align:center;font-family:monospace;color:#888;font-size:9px;border-left:2px solid #B8D4B8;">'+e.code+'</td>';
-      html+='<td style="padding:3px 5px;border:1px solid #ccc;text-align:right;font-weight:700;background:#e8f4e8;">'+parseFloat(e.hours||0).toFixed(1)+'</td>';
+      html+='<td style="padding:3px 2px;border:1px solid #ddd;text-align:center;font-family:monospace;color:#888;font-size:9px;border-left:2px solid #BCD0E3;">'+e.code+'</td>';
+      html+='<td style="padding:3px 5px;border:1px solid #ccc;text-align:right;font-weight:700;background:#E1EDF8;">'+parseFloat(e.hours||0).toFixed(1)+'</td>';
       html+='</tr>';
     });
   });
   // Daily totals row
   html+='<tr style="border-top:2px solid #999;">';
-  html+='<td style="padding:4px 6px;font-weight:700;font-size:10px;border:1px solid #ccc;background:#f0f4f0;">Daily totals</td>';
+  html+='<td style="padding:4px 6px;font-weight:700;font-size:10px;border:1px solid #ccc;background:#EEF4FA;">Daily totals</td>';
   var grandTotal=0;
   days.forEach(function(d){
     var dateStr=d.toISOString().slice(0,10);
@@ -1673,10 +1674,10 @@ function buildTSPrintGrid(entries, period){
       dayTotal+=entryDayMap(e,days)[dateStr]||0;
     });
     grandTotal+=dayTotal;
-    html+='<td style="padding:4px 1px;border:1px solid #ccc;text-align:center;font-weight:700;background:#f0f4f0;">'+(dayTotal>0?dayTotal.toFixed(1):'')+'</td>';
+    html+='<td style="padding:4px 1px;border:1px solid #ccc;text-align:center;font-weight:700;background:#EEF4FA;">'+(dayTotal>0?dayTotal.toFixed(1):'')+'</td>';
   });
-  html+='<td style="padding:4px 3px;border:1px solid #ccc;border-left:2px solid #B8D4B8;"></td>';
-  html+='<td style="padding:4px 5px;border:1px solid #ccc;text-align:right;font-weight:700;font-size:12px;background:#d8ecd8;">'+grandTotal.toFixed(1)+'</td>';
+  html+='<td style="padding:4px 3px;border:1px solid #ccc;border-left:2px solid #BCD0E3;"></td>';
+  html+='<td style="padding:4px 5px;border:1px solid #ccc;text-align:right;font-weight:700;font-size:12px;background:#D6E6F5;">'+grandTotal.toFixed(1)+'</td>';
   html+='</tr></tbody></table>';
   return html;
 }
@@ -1693,14 +1694,14 @@ function printSingleTS(s){
     '<style>body{font-family:Arial,sans-serif;font-size:12px;padding:1.5rem;max-width:750px;margin:0 auto;}'+
     '@media print{.noprint{display:none;}}</style></head><body>'+
     '<div class="noprint" style="margin-bottom:1rem;display:flex;gap:10px;">'+
-      '<button onclick="window.print()" style="padding:8px 16px;background:#2A5F2A;color:#fff;border:none;border-radius:6px;cursor:pointer;">Print</button>'+
+      '<button onclick="window.print()" style="padding:8px 16px;background:#1F4E79;color:#fff;border:none;border-radius:6px;cursor:pointer;">Print</button>'+
       '<button onclick="window.close()" style="padding:8px 16px;border:1px solid #ccc;border-radius:6px;cursor:pointer;background:none;">Close</button>'+
     '</div>'+
     '<h2 style="text-align:center;font-size:16px;margin-bottom:2px;">Sitka Conservation Society</h2>'+
     '<div style="text-align:center;font-size:10px;color:#666;margin-bottom:1rem;text-transform:uppercase;letter-spacing:.08em;">Employee Time Sheet</div>'+
-    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#EFF5EF;border:1px solid #B8D4B8;border-radius:6px;padding:8px 14px;margin-bottom:1rem;">'+
-      '<div><span style="font-size:9px;font-weight:700;text-transform:uppercase;color:#2A5F2A;">Employee: </span><strong>'+s.staff_name+'</strong></div>'+
-      '<div><span style="font-size:9px;font-weight:700;text-transform:uppercase;color:#2A5F2A;">Pay period: </span><strong>'+s.period+'</strong></div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#EEF4FA;border:1px solid #BCD0E3;border-radius:6px;padding:8px 14px;margin-bottom:1rem;">'+
+      '<div><span style="font-size:9px;font-weight:700;text-transform:uppercase;color:#1F4E79;">Employee: </span><strong>'+s.staff_name+'</strong></div>'+
+      '<div><span style="font-size:9px;font-weight:700;text-transform:uppercase;color:#1F4E79;">Pay period: </span><strong>'+s.period+'</strong></div>'+
     '</div>'+
     gridHtml+
     (s.notes?'<div style="background:#f9f9f7;border:1px solid #e0ddd7;border-radius:4px;padding:6px;font-size:10px;margin-top:.75rem;"><strong>Notes:</strong> '+s.notes+'</div>':'')+
@@ -1763,9 +1764,9 @@ function batchPrint(){
     return '<div style="page-break-after:always;padding:1rem;">'+
       '<h2 style="text-align:center;font-size:16px;margin-bottom:2px;">Sitka Conservation Society</h2>'+
       '<div style="text-align:center;font-size:10px;color:#666;margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.08em;">Employee Time Sheet</div>'+
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#EFF5EF;border:1px solid #B8D4B8;border-radius:6px;padding:8px 14px;margin-bottom:.75rem;">'+
-        '<div><span style="font-size:9px;font-weight:700;text-transform:uppercase;color:#2A5F2A;">Employee: </span><strong>'+s.staff_name+'</strong></div>'+
-        '<div><span style="font-size:9px;font-weight:700;text-transform:uppercase;color:#2A5F2A;">Pay period: </span><strong>'+s.period+'</strong></div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#EEF4FA;border:1px solid #BCD0E3;border-radius:6px;padding:8px 14px;margin-bottom:.75rem;">'+
+        '<div><span style="font-size:9px;font-weight:700;text-transform:uppercase;color:#1F4E79;">Employee: </span><strong>'+s.staff_name+'</strong></div>'+
+        '<div><span style="font-size:9px;font-weight:700;text-transform:uppercase;color:#1F4E79;">Pay period: </span><strong>'+s.period+'</strong></div>'+
       '</div>'+
       gridHtml+
       (s.notes?'<div style="background:#f9f9f7;border:1px solid #e0ddd7;border-radius:4px;padding:6px;font-size:10px;margin-top:.5rem;"><strong>Notes:</strong> '+s.notes+'</div>':'')+
@@ -1786,7 +1787,7 @@ function batchPrint(){
     '@media print{.noprint{display:none;}}'+
     '</style></head><body>'+
     '<div class="noprint" style="padding:1rem;display:flex;gap:10px;">'+
-      '<button onclick="window.print()" style="padding:8px 16px;background:#2A5F2A;color:#fff;border:none;border-radius:6px;cursor:pointer;">Print all</button>'+
+      '<button onclick="window.print()" style="padding:8px 16px;background:#1F4E79;color:#fff;border:none;border-radius:6px;cursor:pointer;">Print all</button>'+
       '<button onclick="window.close()" style="padding:8px 16px;border:1px solid #ccc;border-radius:6px;cursor:pointer;background:none;">Close</button>'+
     '</div>'+
     pages+
@@ -2180,7 +2181,7 @@ function initSig(id){
   if(rect.width===0){setTimeout(function(){initSig(id);},100);return;}
   var ctx=c.getContext('2d'),drawing=false;
   var dpr=window.devicePixelRatio||1;
-  function resize(){var r=c.getBoundingClientRect();if(r.width===0)return;c.width=r.width*dpr;c.height=r.height*dpr;ctx.scale(dpr,dpr);ctx.strokeStyle='#1A2B1A';ctx.lineWidth=1.8;ctx.lineCap='round';ctx.lineJoin='round';}
+  function resize(){var r=c.getBoundingClientRect();if(r.width===0)return;c.width=r.width*dpr;c.height=r.height*dpr;ctx.scale(dpr,dpr);ctx.strokeStyle='#0F2133';ctx.lineWidth=1.8;ctx.lineCap='round';ctx.lineJoin='round';}
   resize();
   function pos(e){var r=c.getBoundingClientRect();var s=e.touches?e.touches[0]:e;return{x:s.clientX-r.left,y:s.clientY-r.top};}
   c.addEventListener('mousedown',function(e){drawing=true;var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
@@ -2268,25 +2269,25 @@ function exportTSPDF(){
   var win=window.open('','_blank');
   if(!win){alert('Please allow popups.');return;}
   win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>SCS Timesheet</title>'+
-    '<style>body{font-family:Arial,sans-serif;font-size:12px;color:#1A2B1A;padding:2rem;max-width:700px;margin:0 auto;}'+
+    '<style>body{font-family:Arial,sans-serif;font-size:12px;color:#0F2133;padding:2rem;max-width:700px;margin:0 auto;}'+
     'h2{font-size:18px;text-align:center;margin-bottom:4px;}'+
     'table{width:100%;border-collapse:collapse;margin-bottom:1rem;}'+
-    'th{font-size:9px;text-transform:uppercase;color:#666;text-align:left;padding:6px 8px;border-bottom:1px solid #B8D4B8;}'+
-    'td{padding:5px 8px;border-bottom:1px solid #D4E8D4;}'+
+    'th{font-size:9px;text-transform:uppercase;color:#666;text-align:left;padding:6px 8px;border-bottom:1px solid #BCD0E3;}'+
+    'td{padding:5px 8px;border-bottom:1px solid #DCE7F1;}'+
     '.sig-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:1.5rem;}'+
     '.sig-lbl{font-size:9px;font-weight:700;text-transform:uppercase;color:#666;margin-bottom:8px;}'+
     '@media print{body{padding:0;}}</style></head><body>'+
     '<h2>Sitka Conservation Society</h2>'+
     '<div style="text-align:center;font-size:11px;color:#666;margin-bottom:1.5rem;text-transform:uppercase;letter-spacing:.08em;">Employee Time Sheet</div>'+
-    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;background:#EFF5EF;border:1px solid #B8D4B8;border-radius:6px;padding:10px 14px;margin-bottom:1.5rem;">'+
-      '<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#2A5F2A;">Employee</div><div style="font-size:13px;font-weight:700;">'+currentUser.name+'</div></div>'+
-      '<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#2A5F2A;">Pay period</div><div style="font-size:13px;font-weight:700;">'+p.l+'</div></div>'+
-      '<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#2A5F2A;">Due / Pay day</div><div style="font-size:11px;font-weight:700;">'+p.due+' / '+p.pay+'</div></div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;background:#EEF4FA;border:1px solid #BCD0E3;border-radius:6px;padding:10px 14px;margin-bottom:1.5rem;">'+
+      '<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#1F4E79;">Employee</div><div style="font-size:13px;font-weight:700;">'+currentUser.name+'</div></div>'+
+      '<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#1F4E79;">Pay period</div><div style="font-size:13px;font-weight:700;">'+p.l+'</div></div>'+
+      '<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#1F4E79;">Due / Pay day</div><div style="font-size:11px;font-weight:700;">'+p.due+' / '+p.pay+'</div></div>'+
     '</div>'+
     '<table><thead><tr><th>Category</th><th>Class</th><th>QB Code</th><th style="text-align:right;">Hours</th></tr></thead>'+
     '<tbody>'+rows+'</tbody>'+
-    '<tfoot><tr><td colspan="3" style="font-weight:700;text-align:right;border-top:2px solid #B8D4B8;padding:8px;">Total hours</td>'+
-    '<td style="text-align:right;font-size:15px;font-weight:700;border-top:2px solid #B8D4B8;padding:8px;">'+total.toFixed(1)+'</td></tr></tfoot></table>'+
+    '<tfoot><tr><td colspan="3" style="font-weight:700;text-align:right;border-top:2px solid #BCD0E3;padding:8px;">Total hours</td>'+
+    '<td style="text-align:right;font-size:15px;font-weight:700;border-top:2px solid #BCD0E3;padding:8px;">'+total.toFixed(1)+'</td></tr></tfoot></table>'+
     (notes?'<div style="background:#f9f9f7;border:1px solid #e0ddd7;border-radius:4px;padding:8px;font-size:11px;margin-bottom:1rem;"><strong>Notes:</strong> '+notes+'</div>':'')+
     '<div class="sig-row">'+
       '<div><div class="sig-lbl">Employee signature</div>'+sigHtml+'<div style="font-size:10px;color:#666;margin-top:6px;">Date: '+(sigDate||'___________')+'</div></div>'+
@@ -2706,22 +2707,22 @@ function buildReimbPrintHTML(s){
   }
   return '<h2 style="text-align:center;font-size:18px;margin-bottom:4px;">Sitka Conservation Society</h2>'+
     '<div style="text-align:center;font-size:11px;color:#666;margin-bottom:1.5rem;text-transform:uppercase;letter-spacing:.08em;">Reimbursement Request</div>'+
-    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#EFF5EF;border:1px solid #B8D4B8;border-radius:6px;padding:10px 14px;margin-bottom:1.5rem;">'+
-      '<div><span style="font-size:9px;font-weight:700;text-transform:uppercase;color:#2A5F2A;">Employee: </span><strong>'+s.staff_name+'</strong></div>'+
-      '<div><span style="font-size:9px;font-weight:700;text-transform:uppercase;color:#2A5F2A;">Pay period: </span><strong>'+s.period+'</strong></div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#EEF4FA;border:1px solid #BCD0E3;border-radius:6px;padding:10px 14px;margin-bottom:1.5rem;">'+
+      '<div><span style="font-size:9px;font-weight:700;text-transform:uppercase;color:#1F4E79;">Employee: </span><strong>'+s.staff_name+'</strong></div>'+
+      '<div><span style="font-size:9px;font-weight:700;text-transform:uppercase;color:#1F4E79;">Pay period: </span><strong>'+s.period+'</strong></div>'+
     '</div>'+
     '<table style="width:100%;border-collapse:collapse;margin-bottom:1rem;">'+
-      '<thead><tr style="background:#EFF5EF;">'+
-        '<th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:left;border-bottom:1px solid #B8D4B8;">Item description</th>'+
-        '<th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:right;border-bottom:1px solid #B8D4B8;">Cost</th>'+
-        '<th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:left;border-bottom:1px solid #B8D4B8;">Account</th>'+
-        '<th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:left;border-bottom:1px solid #B8D4B8;">Class</th>'+
+      '<thead><tr style="background:#EEF4FA;">'+
+        '<th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:left;border-bottom:1px solid #BCD0E3;">Item description</th>'+
+        '<th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:right;border-bottom:1px solid #BCD0E3;">Cost</th>'+
+        '<th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:left;border-bottom:1px solid #BCD0E3;">Account</th>'+
+        '<th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:left;border-bottom:1px solid #BCD0E3;">Class</th>'+
       '</tr></thead>'+
       '<tbody>'+rows+'</tbody>'+
       '<tfoot><tr>'+
-        '<td style="padding:8px;font-weight:700;border-top:2px solid #B8D4B8;">TOTAL</td>'+
-        '<td style="padding:8px;font-size:15px;font-weight:700;text-align:right;border-top:2px solid #B8D4B8;">$'+parseFloat(s.total).toFixed(2)+'</td>'+
-        '<td colspan="2" style="border-top:2px solid #B8D4B8;"></td>'+
+        '<td style="padding:8px;font-weight:700;border-top:2px solid #BCD0E3;">TOTAL</td>'+
+        '<td style="padding:8px;font-size:15px;font-weight:700;text-align:right;border-top:2px solid #BCD0E3;">$'+parseFloat(s.total).toFixed(2)+'</td>'+
+        '<td colspan="2" style="border-top:2px solid #BCD0E3;"></td>'+
       '</tr></tfoot>'+
     '</table>'+
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:1.5rem;">'+
@@ -2742,7 +2743,7 @@ function printSingleReimb(s){
     '<style>body{font-family:Arial,sans-serif;font-size:13px;padding:2rem;max-width:750px;margin:0 auto;}'+
     '@media print{.noprint{display:none;}}</style></head><body>'+
     '<div class="noprint" style="margin-bottom:1rem;display:flex;gap:10px;">'+
-      '<button onclick="window.print()" style="padding:8px 16px;background:#2A5F2A;color:#fff;border:none;border-radius:6px;cursor:pointer;">Print / Save PDF</button>'+
+      '<button onclick="window.print()" style="padding:8px 16px;background:#1F4E79;color:#fff;border:none;border-radius:6px;cursor:pointer;">Print / Save PDF</button>'+
       '<button onclick="window.close()" style="padding:8px 16px;border:1px solid #ccc;border-radius:6px;cursor:pointer;background:none;">Close</button>'+
     '</div>'+
     buildReimbPrintHTML(s)+
@@ -2800,24 +2801,24 @@ function batchPrintReimb(){
       });
       receiptImgs += '</div></div>';
     }
-    var sc = s.status==='approved'?'#2A5F2A':s.status==='rejected'?'#8B2020':'#7A4A08';
+    var sc = s.status==='approved'?'#1F4E79':s.status==='rejected'?'#8B2020':'#7A4A08';
     return '<div style="page-break-after:always;padding:2rem;font-family:Arial,sans-serif;font-size:13px;max-width:700px;margin:0 auto;">'+
       '<h2 style="text-align:center;font-size:18px;margin-bottom:4px;">Sitka Conservation Society</h2>'+
       '<div style="text-align:center;font-size:11px;color:#666;margin-bottom:1.5rem;text-transform:uppercase;letter-spacing:.08em;">Reimbursement Request</div>'+
-      '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;background:#EFF5EF;border:1px solid #B8D4B8;border-radius:6px;padding:10px 14px;margin-bottom:1.5rem;">'+
-        '<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#2A5F2A;">Employee</div><div style="font-size:13px;font-weight:700;">'+s.staff_name+'</div></div>'+
-        '<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#2A5F2A;">Pay period</div><div style="font-size:13px;font-weight:700;">'+s.period+'</div></div>'+
-        '<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#2A5F2A;">Status</div><div style="font-size:13px;font-weight:700;color:'+sc+';">'+s.status.charAt(0).toUpperCase()+s.status.slice(1)+'</div></div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;background:#EEF4FA;border:1px solid #BCD0E3;border-radius:6px;padding:10px 14px;margin-bottom:1.5rem;">'+
+        '<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#1F4E79;">Employee</div><div style="font-size:13px;font-weight:700;">'+s.staff_name+'</div></div>'+
+        '<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#1F4E79;">Pay period</div><div style="font-size:13px;font-weight:700;">'+s.period+'</div></div>'+
+        '<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#1F4E79;">Status</div><div style="font-size:13px;font-weight:700;color:'+sc+';">'+s.status.charAt(0).toUpperCase()+s.status.slice(1)+'</div></div>'+
       '</div>'+
       '<table style="width:100%;border-collapse:collapse;margin-bottom:1rem;">'+
-        '<thead><tr style="background:#EFF5EF;"><th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:left;border-bottom:1px solid #B8D4B8;">Item</th>'+
-        '<th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:right;border-bottom:1px solid #B8D4B8;">Cost</th>'+
-        '<th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:left;border-bottom:1px solid #B8D4B8;">Account</th>'+
-        '<th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:left;border-bottom:1px solid #B8D4B8;">Class</th></tr></thead>'+
+        '<thead><tr style="background:#EEF4FA;"><th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:left;border-bottom:1px solid #BCD0E3;">Item</th>'+
+        '<th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:right;border-bottom:1px solid #BCD0E3;">Cost</th>'+
+        '<th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:left;border-bottom:1px solid #BCD0E3;">Account</th>'+
+        '<th style="padding:6px 8px;font-size:9px;text-transform:uppercase;color:#666;text-align:left;border-bottom:1px solid #BCD0E3;">Class</th></tr></thead>'+
         '<tbody>'+rows+'</tbody>'+
-        '<tfoot><tr><td colspan="1" style="padding:8px;font-weight:700;border-top:2px solid #B8D4B8;">TOTAL</td>'+
-        '<td style="padding:8px;font-size:15px;font-weight:700;text-align:right;border-top:2px solid #B8D4B8;">$'+parseFloat(s.total).toFixed(2)+'</td>'+
-        '<td colspan="2" style="border-top:2px solid #B8D4B8;"></td></tr></tfoot>'+
+        '<tfoot><tr><td colspan="1" style="padding:8px;font-weight:700;border-top:2px solid #BCD0E3;">TOTAL</td>'+
+        '<td style="padding:8px;font-size:15px;font-weight:700;text-align:right;border-top:2px solid #BCD0E3;">$'+parseFloat(s.total).toFixed(2)+'</td>'+
+        '<td colspan="2" style="border-top:2px solid #BCD0E3;"></td></tr></tfoot>'+
       '</table>'+
       receiptImgs+
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:2rem;">'+
@@ -2830,9 +2831,9 @@ function batchPrintReimb(){
   var cnt = reimbApprovalData.length;
   win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>Reimbursements</title>'+
     '<style>@media print{.noprint{display:none;}}body{font-family:Arial,sans-serif;margin:0;}</style></head><body>'+
-    '<div class="noprint" style="padding:1rem;background:#EFF5EF;display:flex;gap:10px;align-items:center;">'+
+    '<div class="noprint" style="padding:1rem;background:#EEF4FA;display:flex;gap:10px;align-items:center;">'+
       '<strong>'+cnt+' reimbursement'+(cnt===1?'':'s')+'</strong>'+
-      '<button onclick="window.print()" style="padding:8px 16px;background:#2A5F2A;color:#fff;border:none;border-radius:6px;cursor:pointer;">Print all</button>'+
+      '<button onclick="window.print()" style="padding:8px 16px;background:#1F4E79;color:#fff;border:none;border-radius:6px;cursor:pointer;">Print all</button>'+
       '<button onclick="window.close()" style="padding:8px 16px;background:none;border:1px solid #ccc;border-radius:6px;cursor:pointer;">Close</button>'+
     '</div>'+pages+'</body></html>');
   win.document.close();
@@ -3438,7 +3439,7 @@ function downloadReimbPDF(){
     '@media print{.noprint{display:none;}}</style></head><body>'+
     '<div class="noprint" style="margin-bottom:1rem;display:flex;gap:10px;align-items:center;">'+
       '<strong style="color:#666;">DRAFT — not yet submitted</strong>'+
-      '<button onclick="window.print()" style="padding:8px 16px;background:#2A5F2A;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-left:auto;">Print / Save PDF</button>'+
+      '<button onclick="window.print()" style="padding:8px 16px;background:#1F4E79;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-left:auto;">Print / Save PDF</button>'+
       '<button onclick="window.close()" style="padding:8px 16px;border:1px solid #ccc;border-radius:6px;cursor:pointer;background:none;">Close</button>'+
     '</div>'+
     buildReimbPrintHTML(fakeSub)+
@@ -3458,7 +3459,7 @@ async function initStaffDashboard(){
     if(r.data&&r.data.length){
       var status = r.data[0].status;
       if(status==='approved'){
-        banner.style.background='#EFF5EF';banner.style.color='#2A5F2A';banner.style.border='1px solid #B8D4B8';
+        banner.style.background='#EEF4FA';banner.style.color='#1F4E79';banner.style.border='1px solid #BCD0E3';
         banner.textContent='✓ Your timesheet for '+currentPP.l+' has been approved!';
       } else if(status==='rejected'){
         banner.style.background='#fdf0f0';banner.style.color='#8B2020';banner.style.border='1px solid #f5c6c6';
@@ -3632,7 +3633,7 @@ function printTSSummaryReport(){
       '<td style="padding:6px 10px;border-bottom:1px solid #eee;">'+s.staff_name+'</td>'+
       '<td style="padding:6px 10px;border-bottom:1px solid #eee;">'+s.period+'</td>'+
       '<td style="padding:6px 10px;border-bottom:1px solid #eee;text-align:center;">'+
-        '<span style="padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:'+(s.status==='approved'?'#EFF5EF':s.status==='rejected'?'#fdf0f0':'#fdf8ef')+';color:'+(s.status==='approved'?'#2A5F2A':s.status==='rejected'?'#8B2020':'#7A4A08')+';">'+s.status+'</span>'+
+        '<span style="padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:'+(s.status==='approved'?'#EEF4FA':s.status==='rejected'?'#fdf0f0':'#fdf8ef')+';color:'+(s.status==='approved'?'#1F4E79':s.status==='rejected'?'#8B2020':'#7A4A08')+';">'+s.status+'</span>'+
       '</td>'+
       '<td style="padding:6px 10px;border-bottom:1px solid #eee;text-align:right;font-weight:600;">'+hrs.toFixed(1)+' hrs</td>'+
     '</tr>';
@@ -3642,11 +3643,11 @@ function printTSSummaryReport(){
   win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>Timesheet Summary Report</title>'+
     '<style>body{font-family:Arial,sans-serif;font-size:13px;padding:2rem;max-width:700px;margin:0 auto;}'+
     'table{width:100%;border-collapse:collapse;}'+
-    'th{font-size:10px;text-transform:uppercase;color:#666;text-align:left;padding:6px 10px;border-bottom:2px solid #B8D4B8;background:#EFF5EF;}'+
+    'th{font-size:10px;text-transform:uppercase;color:#666;text-align:left;padding:6px 10px;border-bottom:2px solid #BCD0E3;background:#EEF4FA;}'+
     'th.r{text-align:right;}'+
     '@media print{.noprint{display:none;}}</style></head><body>'+
     '<div class="noprint" style="margin-bottom:1rem;display:flex;gap:10px;">'+
-      '<button onclick="window.print()" style="padding:8px 16px;background:#2A5F2A;color:#fff;border:none;border-radius:6px;cursor:pointer;">Print / Save PDF</button>'+
+      '<button onclick="window.print()" style="padding:8px 16px;background:#1F4E79;color:#fff;border:none;border-radius:6px;cursor:pointer;">Print / Save PDF</button>'+
       '<button onclick="window.close()" style="padding:8px 16px;border:1px solid #ccc;border-radius:6px;cursor:pointer;background:none;">Close</button>'+
     '</div>'+
     '<h2 style="margin-bottom:4px;">Sitka Conservation Society</h2>'+
@@ -3656,8 +3657,8 @@ function printTSSummaryReport(){
       '<th>Staff member</th><th>Pay period</th><th>Status</th><th class="r">Hours</th>'+
     '</tr></thead><tbody>'+rows+'</tbody>'+
     '<tfoot><tr>'+
-      '<td colspan="3" style="padding:10px;font-weight:700;text-align:right;border-top:2px solid #B8D4B8;font-size:14px;">Grand total</td>'+
-      '<td style="padding:10px;font-weight:700;text-align:right;border-top:2px solid #B8D4B8;font-size:16px;color:#2A5F2A;">'+grandTotal.toFixed(1)+' hrs</td>'+
+      '<td colspan="3" style="padding:10px;font-weight:700;text-align:right;border-top:2px solid #BCD0E3;font-size:14px;">Grand total</td>'+
+      '<td style="padding:10px;font-weight:700;text-align:right;border-top:2px solid #BCD0E3;font-size:16px;color:#1F4E79;">'+grandTotal.toFixed(1)+' hrs</td>'+
     '</tr></tfoot></table>'+
     '</body></html>');
   win.document.close();
@@ -3677,7 +3678,7 @@ function printReimbSummaryReport(){
       '<td style="padding:6px 10px;border-bottom:1px solid #eee;">'+s.period+'</td>'+
       '<td style="padding:6px 10px;border-bottom:1px solid #eee;">'+((s.items||[]).length)+' items</td>'+
       '<td style="padding:6px 10px;border-bottom:1px solid #eee;text-align:center;">'+
-        '<span style="padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:'+(s.status==='approved'?'#EFF5EF':s.status==='rejected'?'#fdf0f0':'#fdf8ef')+';color:'+(s.status==='approved'?'#2A5F2A':s.status==='rejected'?'#8B2020':'#7A4A08')+';">'+s.status+'</span>'+
+        '<span style="padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:'+(s.status==='approved'?'#EEF4FA':s.status==='rejected'?'#fdf0f0':'#fdf8ef')+';color:'+(s.status==='approved'?'#1F4E79':s.status==='rejected'?'#8B2020':'#7A4A08')+';">'+s.status+'</span>'+
       '</td>'+
       '<td style="padding:6px 10px;border-bottom:1px solid #eee;text-align:right;font-weight:600;">$'+amt.toFixed(2)+'</td>'+
     '</tr>';
@@ -3687,11 +3688,11 @@ function printReimbSummaryReport(){
   win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>Reimbursement Summary Report</title>'+
     '<style>body{font-family:Arial,sans-serif;font-size:13px;padding:2rem;max-width:750px;margin:0 auto;}'+
     'table{width:100%;border-collapse:collapse;}'+
-    'th{font-size:10px;text-transform:uppercase;color:#666;text-align:left;padding:6px 10px;border-bottom:2px solid #B8D4B8;background:#EFF5EF;}'+
+    'th{font-size:10px;text-transform:uppercase;color:#666;text-align:left;padding:6px 10px;border-bottom:2px solid #BCD0E3;background:#EEF4FA;}'+
     'th.r{text-align:right;}'+
     '@media print{.noprint{display:none;}}</style></head><body>'+
     '<div class="noprint" style="margin-bottom:1rem;display:flex;gap:10px;">'+
-      '<button onclick="window.print()" style="padding:8px 16px;background:#2A5F2A;color:#fff;border:none;border-radius:6px;cursor:pointer;">Print / Save PDF</button>'+
+      '<button onclick="window.print()" style="padding:8px 16px;background:#1F4E79;color:#fff;border:none;border-radius:6px;cursor:pointer;">Print / Save PDF</button>'+
       '<button onclick="window.close()" style="padding:8px 16px;border:1px solid #ccc;border-radius:6px;cursor:pointer;background:none;">Close</button>'+
     '</div>'+
     '<h2 style="margin-bottom:4px;">Sitka Conservation Society</h2>'+
@@ -3701,8 +3702,8 @@ function printReimbSummaryReport(){
       '<th>Staff member</th><th>Pay period</th><th>Items</th><th>Status</th><th class="r">Amount</th>'+
     '</tr></thead><tbody>'+rows+'</tbody>'+
     '<tfoot><tr>'+
-      '<td colspan="4" style="padding:10px;font-weight:700;text-align:right;border-top:2px solid #B8D4B8;font-size:14px;">Grand total</td>'+
-      '<td style="padding:10px;font-weight:700;text-align:right;border-top:2px solid #B8D4B8;font-size:16px;color:#2A5F2A;">$'+grandTotal.toFixed(2)+'</td>'+
+      '<td colspan="4" style="padding:10px;font-weight:700;text-align:right;border-top:2px solid #BCD0E3;font-size:14px;">Grand total</td>'+
+      '<td style="padding:10px;font-weight:700;text-align:right;border-top:2px solid #BCD0E3;font-size:16px;color:#1F4E79;">$'+grandTotal.toFixed(2)+'</td>'+
     '</tr></tfoot></table>'+
     '</body></html>');
   win.document.close();
@@ -4675,7 +4676,7 @@ async function submitLeave(){
   var body='Hi,\n\n'+currentUser.name+' submitted a leave request.\n\nType: '+type+'\nDates: '+lvFmt(from)+' to '+lvFmt(to)+' ('+late.cal+' calendar day'+(late.cal===1?'':'s')+')\n\nPlease log in to the timesheet portal and open the Leave requests tab to review it.\n\nSitka Conservation Society';
   apprs.forEach(function(u){if(u.email){try{Promise.resolve(sendEmail(u.email,subj,body)).catch(function(){});}catch(e){}}});
   clearLeaveForm();
-  showSuccess('Leave request submitted','Your request has been sent to '+(one?one.name:'an admin')+' for review. You can follow its status below.');
+  showSuccess('Leave request submitted','Your request has been sent to '+(one?one.name:'an admin')+' for review. You can follow its status below. Please remember to add your leave dates to the staff shared calendar.');
   renderMyLeave();
 }
 
